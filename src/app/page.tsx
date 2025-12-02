@@ -317,7 +317,7 @@ const stageSequence: Stage[] = [
       "Runs CRC and discards the frame if corruption is detected.",
       "Hands the clean datagram to the internet layer.",
     ],
-    pduLabel: "Datagram (post-link)",
+    pduLabel: "Ethernet frame",
   },
   {
     id: "receiver-network",
@@ -332,7 +332,7 @@ const stageSequence: Stage[] = [
       "Validates destination IP equality.",
       "Identifies protocol 6 and forwards to TCP.",
     ],
-    pduLabel: "Transport-ready datagram",
+    pduLabel: "IP packet",
   },
   {
     id: "receiver-transport",
@@ -347,7 +347,7 @@ const stageSequence: Stage[] = [
       "Validates checksum to detect corruption in transit.",
       "Strips the TCP header, exposing just the payload.",
     ],
-    pduLabel: "Application-ready segment",
+    pduLabel: "TCP segment",
   },
   {
     id: "receiver-application",
@@ -362,7 +362,7 @@ const stageSequence: Stage[] = [
       "Triggers any business logic required on arrival.",
       "Signals completion of the TCP/IP journey.",
     ],
-    pduLabel: "Original message",
+    pduLabel: "Application data (payload)",
   },
 ];
 
